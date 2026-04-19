@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1 class="title">Tasks</h1>
+        <p class="subtitle">Stay organized, one item at a time.</p>
+      </header>
+
+      <!-- Add task: input + button -->
+      <form class="add-form" id="add-form" autocomplete="off">
+        <label class="sr-only" for="task-input">New task</label>
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="What needs to be done?"
+          maxlength="200"
+        />
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+
+      <!-- Stats: total + completed -->
+      <div class="stats" id="stats" aria-live="polite"></div>
+
+      <!-- Filter tabs + clear completed -->
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="Filter tasks">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+            All
+          </button>
+          <button type="button" class="filter-btn" data-filter="pending" role="tab" aria-selected="false">
+            Pending
+          </button>
+          <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">
+            Completed
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="clear-completed" title="Remove all completed tasks">
+          Clear completed
+        </button>
+      </div>
+
+      <!-- Task list -->
+      <ul class="task-list" id="task-list"></ul>
+
+      <p class="empty-hint" id="empty-hint">No tasks yet. Add one above.</p>
+    </div>
+
+    <!-- Shown when a task is deleted (see showToast in script.js) -->
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true"></div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
