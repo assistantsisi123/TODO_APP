@@ -15,3 +15,10 @@ A clean and functional Todo List app with localStorage support and toast notific
 ---
 
 ## 📁 Project Structure
+
+```
+TODO_APP/
+├── index.html
+├── script.js
+└── style.css
+```
